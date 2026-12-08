@@ -1,5 +1,6 @@
 /* arefossa.no: en enkel personlig forside. Ingen eksterne fonter eller skript, så siden laster
-   raskt og sender ingenting til andre. Fargene er tokens, med mørkt tema fra systemet.
+   raskt og sender ingenting til andre. Fargene er tokens. Temaet følger systemet, til den besøkende
+   velger lyst eller mørkt med knappen i menyen (assets/theme.js setter data-theme på <html>).
    Bakgrunnene er som før, mens tekst, streker og markeringer er nøytralt grått, svart eller hvitt
    uten grønt skjær. */
 :root {
@@ -17,8 +18,20 @@
   --stage: #0c100f;
   color-scheme: light;
 }
+/* Mørkt tema: valgt med knappen, eller fra systemet når ingenting er valgt. De to blokkene skal ha
+   de samme verdiene. */
+:root[data-theme="dark"] {
+  --bg: #111715;
+  --surface: #18201d;
+  --fg: #e6e6e6;
+  --muted: #a6a6a6;
+  --line: #333333;
+  --accent: #ffffff;
+  --accent-soft: #262626;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #111715;
     --surface: #18201d;
     --fg: #e6e6e6;
@@ -82,6 +95,20 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 }
 .site-nav a:hover { color: var(--fg); }
 .site-nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+/* Knappen for lyst og mørkt tema, sist i menyen. Lagt inn av assets/theme.js. */
+.theme-toggle {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--fg); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.theme-toggle svg { display: block; width: 1.1rem; height: 1.1rem; }
 .ext { font-size: 0.8em; }
 
 main .wrap { padding-block: 3rem 4rem; display: grid; gap: 2rem; }

@@ -5,8 +5,14 @@
   --down: #b23a2e;
   --warn: #8a5f00;
 }
+/* Mørkt tema, som i /assets/style.css: valgt med knappen, eller fra systemet. Like verdier i begge. */
+:root[data-theme="dark"] {
+  --up: #5cc58a;
+  --down: #ef7c6f;
+  --warn: #e0b54a;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --up: #5cc58a;
     --down: #ef7c6f;
     --warn: #e0b54a;

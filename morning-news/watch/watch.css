@@ -8,8 +8,17 @@
   --chip: #eaefec;
   --warn: #a4570b;
 }
+/* Mørkt tema, som i /assets/style.css: valgt med knappen, eller fra systemet. Like verdier i begge. */
+:root[data-theme="dark"] {
+  --hit: #8fd3a2;
+  --hit-bg: #173022;
+  --miss: #f0a85a;
+  --miss-bg: #2d2215;
+  --chip: #22302b;
+  --warn: #f0a85a;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --hit: #8fd3a2;
     --hit-bg: #173022;
     --miss: #f0a85a;
