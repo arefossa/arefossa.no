@@ -16,7 +16,10 @@
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
   /* Bakgrunnen bak bildene på /photos/, lik i lyst og mørkt tema. */
   --stage: #0c100f;
-  color-scheme: light;
+  /* «only» hindrer at nettleseren mørklegger det lyse temaet selv. Chrome på Android med mørkt
+     tema for nettsteder gjør det med sider som bare oppgir «light», og da ble også lyst tema mørkt
+     på mobil. Det mørke temaet under oppgir «dark» og har sine egne farger. */
+  color-scheme: only light;
 }
 /* Mørkt tema: valgt med knappen, eller fra systemet når ingenting er valgt. De to blokkene skal ha
    de samme verdiene. */
